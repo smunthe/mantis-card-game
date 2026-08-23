@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("partials/head", { title: title }) %>
+  <body>
+    <%- include("partials/header") %>
+
+    <main class="page-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Authenticated Landing Page</p>
+        <h1>Lobby</h1>
+
+        <%# user is guaranteed to exist here because isAuthenticated middleware blocks unauthenticated requests %>
+        <p class="hero-copy">
+          Welcome back, <strong><%= user.email %></strong>.
+        </p>
+        <p class="hero-copy">
+          Member since <%= new Date(user.created_at).toLocaleDateString() %>.
+        </p>
+
+        <div class="action-row">
+          <button type="button" data-load-demo>Load Client Demo</button>
+
+          <%# Logout submits a POST to /auth/logout which destroys the session %>
+          <form action="/auth/logout" method="post">
+            <button type="submit">Log out</button>
+          </form>
+        </div>
+
+        <section class="demo-mount" data-demo-mount aria-live="polite"></section>
+
+        <template id="demo-card-template">
+          <article class="demo-card">
+            <p class="eyebrow">Milestone Demo Ready</p>
+            <h2 data-field="title"></h2>
+            <p class="hero-copy" data-field="message"></p>
+            <ul class="demo-list" data-field="steps"></ul>
+          </article>
+        </template>
+      </section>
+      <section class="hero-card">
+        <div>
+          <p class="eyebrow">Lobby Browser</p>
+          <h2>Open lobbies</h2>
+          <p class="hero-copy">Load available lobbies without leaving the page.</p>
+        </div>
+        <div class="action-row">
+          <button id="create-lobby-btn">Create Lobby</button>
+          <button id="load-lobbies-btn">Load Lobbies</button>
+        </div>
+        <p id="status-message" class="hero-copy"></p>
+        <div id="output" class="lobby-grid"></div>
+
+        <template id="lobby-template">
+          <article class="lobby-card">
+            <p class="eyebrow">Open Lobby</p>
+            <h3 class="lobby-name"></h3>
+            <p class="lobby-status"></p>
+            <p class="lobby-player-count"></p>
+          </article>
+        </template>
+      </section>
+    </main>
+    <script defer src="/js/lobby.js"></script>
+  </body>
+</html>

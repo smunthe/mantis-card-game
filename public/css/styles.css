@@ -1,0 +1,448 @@
+:root {
+  color-scheme: light;
+  --bg: #e8897c;
+  --card: #fdf0ed;
+  --text: #1c0a08;
+  --muted: #7a4038;
+  --accent: #8b1a4a;
+  --accent-alt: #2563eb;
+  --border: #d4695e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Bebas Neue for big display headings only */
+h1 {
+  font-family: "Bebas Neue", sans-serif;
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 0.95;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(31, 31, 31, 0.08);
+}
+
+.site-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-shell {
+  min-height: calc(100vh - 74px);
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.hero-card {
+  width: min(100%, 700px);
+  padding: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.4);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero-copy {
+  max-width: 42rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.action-row {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+
+.action-row a {
+  padding: 0.85rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.action-row a:first-child {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+/* Logout button inside the action row matches the pill link style */
+.action-row button {
+  padding: 0.85rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.action-row form {
+  margin: 0;
+}
+
+.action-row button:hover,
+.action-row a:hover {
+  transform: translateY(-1px);
+}
+
+.demo-mount {
+  margin-top: 1.5rem;
+}
+
+.demo-card {
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+}
+
+.demo-card h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.demo-card .hero-copy {
+  margin-top: 0.85rem;
+  max-width: 35rem;
+}
+
+.demo-list {
+  margin: 1rem 0 0;
+  padding-left: 1.4rem;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.demo-list li + li {
+  margin-top: 0.45rem;
+}
+
+.lobby-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.lobby-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lobby-card h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.lobby-card p {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+
+.lobby-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.auth-card {
+  width: min(100%, 520px);
+  padding: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.4);
+}
+
+.auth-card h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.auth-copy,
+.auth-switch {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* "Login here" / "Register here" stands out from the muted surrounding text */
+.auth-switch a {
+  color: var(--accent-alt);
+  font-weight: 700;
+}
+
+.auth-form {
+  margin-top: 1.5rem;
+}
+
+.form-row {
+  margin-bottom: 1rem;
+}
+
+.form-row label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.form-row input {
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+.auth-form button {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.9rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fdf0ed;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.form-error {
+  padding: 0.85rem 1rem;
+  border: 1px solid #e7b6af;
+  border-radius: 14px;
+  background: #fff0ed;
+  color: #8b2f23;
+}
+
+/* Game page shell and main layout container */
+.game-shell {
+  min-height: calc(100vh - 74px);
+  padding: 2rem 1.5rem 3rem;
+}
+
+.game-top-card {
+  width: min(100%, 1100px);
+  margin: 0 auto 1.5rem;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Active game board layout: left tanks, center game controls, right tanks */
+.game-board {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(320px, 520px) minmax(180px, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.center-board {
+  display: grid;
+  gap: 1rem;
+}
+
+.tank-column {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Player tank sections and card display */
+.player-tank {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.player-tank h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.tank-card-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mantis-card {
+  width: 54px;
+  height: 76px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* Mobile game layout: stacks tanks and center board vertically */
+@media (max-width: 900px) {
+  .game-board {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tank-column {
+    order: 1;
+    width: 100%;
+  }
+
+  .center-board {
+    order: 2;
+    width: 100%;
+  }
+
+  .center-board .hero-card:first-child {
+    order: 1;
+  }
+
+  .center-board .hero-card:nth-child(2) {
+    order: 3;
+  }
+
+  #left-tanks {
+    order: 1;
+  }
+
+  #right-tanks {
+    order: 2;
+  }
+
+  .center-board {
+    display: contents;
+  }
+}
+
+/* Waiting lobby page spacing and lobby chat card */
+.lobby-wait-shell {
+  gap: 1.5rem;
+}
+
+.lobby-chat-card {
+  margin-top: 0;
+}
+
+/* Shared chat message area for lobby and game pages */
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-height: 260px;
+  overflow-y: auto;
+  margin-top: 1rem;
+}
+
+.chat-message {
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.chat-message strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Shared chat input form for lobby and game pages */
+.chat-form {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+
+  height: 64px;
+  padding: 0 24px;
+
+  border: 2px solid var(--border);
+  border-radius: 25px;
+
+  background: #f8f4f3;
+  color: var(--text);
+
+  font-size: 1.1rem;
+  font-family: "Inter", sans-serif;
+
+  outline: none;
+}
+
+.chat-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(139, 26, 74, 0.12);
+}
+
+.chat-form button {
+  height: 64px;
+  padding: 0 34px;
+
+  border-radius: 999px;
+  border: 2px solid var(--border);
+
+  background: transparent;
+  color: var(--text);
+
+  font-size: 1.1rem;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.chat-form button:hover {
+  background: #fff3f1;
+}

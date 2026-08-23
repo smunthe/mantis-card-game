@@ -1,0 +1,28 @@
+<section class="auth-card">
+  <h1><%= cardTitle %></h1>
+  <p class="auth-copy"><%= subtitle %></p>
+
+  <% if (error) { %>
+    <!-- Keep error display in one partial so the auth pages stay consistent. -->
+    <p class="form-error"><%= error %></p>
+  <% } %>
+
+  <form class="auth-form" action="<%= formAction %>" method="post" data-auth-page="<%= submitLabel.toLowerCase() %>">
+    <div class="form-row">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required />
+    </div>
+
+    <div class="form-row">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required />
+    </div>
+
+    <button type="submit"><%= submitLabel %></button>
+  </form>
+
+  <p class="auth-switch">
+    <%= alternateCopy %>
+    <a href="<%= alternateHref %>"><%= alternateLabel %></a>
+  </p>
+</section>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("partials/head", { title: "Mantis — Game #" + matchId }) %>
+  <body>
+    <%- include("partials/header") %>
+    <main class="game-shell">
+      <section class="game-top-card">
+        <p id="winner-banner" style="display:none;"></p>
+        <p class="eyebrow">Mantis</p>
+        <h1>Game #<%= matchId %></h1>
+        <p id="turn-indicator" class="game-status">Loading game...</p>
+        <div class="action-row">
+          <button id="leave-game-btn" type="button" style="display:none;">
+            Leave Game
+          </button>
+        </div>
+      </section>
+    
+      <section class="game-board">
+        <aside class="tank-column" id="left-tanks"></aside>
+    
+        <section class="center-board">
+          <section class="hero-card">
+            <h2>Draw Pile</h2>
+            <p id="draw-pile-count">— cards remaining</p>
+    
+            <div id="top-deck">
+              <p><strong>Top of Deck:</strong></p>
+              <div id="top-deck-options"></div>
+            </div>
+    
+            <div class="action-row">
+              <button id="score-btn" disabled>Score</button>
+              <button id="steal-btn" disabled>Steal from:</button>
+              <select id="steal-target"></select>
+            </div>
+    
+            <p id="action-status"></p>
+          </section>
+    
+          <section class="hero-card">
+            <h2>Chat</h2>
+            <div id="chat-messages" class="chat-messages"></div>            
+            <form id="chat-form" class="chat-form">
+              <input type="text" id="chat-input" placeholder="Type a message..." maxlength="300"/>
+              <button type="submit">Send</button>
+            </form>
+          </section>
+        </section>
+    
+        <aside class="tank-column" id="right-tanks"></aside>
+      </section>
+    </main>
+    <script>
+      window.MATCH_ID = <%= matchId %>;
+      window.PLAYER_ID = <%= playerId %>;
+    </script>
+    <script defer src="/js/game.js"></script>
+  </body>
+</html>

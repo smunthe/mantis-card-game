@@ -1,0 +1,76 @@
+{
+  "name": "term-project",
+  "version": "1.0.0",
+  "description": "CSC 667 Term Project - Spring 2026",
+  "main": "dist/server.js",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "tsc",
+    "build:client": "esbuild src/client/*.ts --bundle --format=esm --outdir=public/js --platform=browser --sourcemap",
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\" \"npm:dev:reload\"",
+    "dev:server": "tsx watch src/server.ts",
+    "dev:client": "esbuild src/client/*.ts --bundle --format=esm --outdir=public/js --platform=browser --sourcemap --watch",
+    "dev:reload": "node scripts/dev-livereload.mjs",
+    "start": "node dist/server.js",
+    "migrate:create": "cross-env NODE_OPTIONS=--import=tsx/esm node-pg-migrate create --language=ts",
+    "migrate:up": "cross-env NODE_OPTIONS=--import=tsx/esm node-pg-migrate up --language=ts",
+    "migrate:down": "cross-env NODE_OPTIONS=--import=tsx/esm node-pg-migrate down --language=ts",
+    "start:render": "npm run migrate:up && npm start",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "clean": "rm -rf dist/",
+    "prepare": "husky || true",
+    "test:api-game": "tsx --test tests/apiGame.test.ts",
+    "test:sse": "tsx --test tests/apiSSE.test.ts",
+    "test:start-game": "tsx --test tests/startGame.test.ts",
+    "test:turn-order": "tsx --test tests/turnOrder.test.ts"
+  },
+  "lint-staged": {
+    "src/**/*.ts": [
+      "prettier --write",
+      "eslint --fix"
+    ]
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/bcrypt": "^6.0.0",
+    "@types/connect-livereload": "^0.6.3",
+    "@types/connect-pg-simple": "^7.0.3",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.18.2",
+    "@types/livereload": "^0.9.5",
+    "@types/node": "^20.19.35",
+    "concurrently": "^9.2.1",
+    "esbuild": "^0.28.0",
+    "eslint": "^9.0.0",
+    "husky": "^9.0.0",
+    "lint-staged": "^15.2.0",
+    "livereload": "^0.10.3",
+    "node-pg-migrate": "^8.0.4",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.2.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.4.0",
+    "typescript-eslint": "^8.0.0"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-livereload": "^0.6.1",
+    "connect-pg-simple": "^10.0.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.3.1",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "pg": "^8.19.0",
+    "pg-promise": "^12.6.2"
+  }
+}

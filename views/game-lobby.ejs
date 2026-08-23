@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("partials/head", { title: title }) %>
+  <body>
+    <%- include("partials/header") %>
+
+    <main class="page-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Waiting Room</p>
+
+        <h1>Lobby #<%= matchId %></h1>
+
+        <p class="hero-copy">
+          Players joined:
+          <strong><%= playerCount %> / 10</strong>
+        </p>
+
+        <p id="lobby-status" class="hero-copy">
+          Waiting for players...
+        </p>
+
+        <div class="action-row">
+          <button id="start-game-btn" type="button">
+            Start Game
+          </button>
+
+          <button id="leave-game-btn" type="button">
+            Leave Lobby
+          </button>
+        </div>
+      </section>
+      <section class="hero-card lobby-chat-card">
+        <h2>Lobby Chat</h2>
+    
+        <div id="chat-messages" class="chat-messages"></div>
+    
+        <form id="chat-form" class="chat-form">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Type a message..."
+            maxlength="300"
+          />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      window.MATCH_ID = <%= matchId %>;
+      window.PLAYER_ID = <%= playerId %>;
+    </script>
+
+    <script defer src="/js/gameLobby.js"></script>
+  </body>
+</html>

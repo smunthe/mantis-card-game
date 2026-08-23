@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("../partials/head", { title: title }) %>
+  <body>
+    <%- include("../partials/header") %>
+
+    <main class="page-shell">
+      <%- include("../partials/auth-card", {
+        cardTitle: "Welcome back",
+        subtitle: "Your rivals are already waiting.",
+        formAction: "/auth/login",
+        submitLabel: "Login",
+        alternateCopy: "Need an account?",
+        alternateHref: "/register",
+        alternateLabel: "Register here",
+        error: error,
+      }) %>
+    </main>
+    <script defer src="/js/login.js"></script>
+  </body>
+</html>
