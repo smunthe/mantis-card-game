@@ -1,21 +1,43 @@
-# Chombo-Rodriguez, Htun, Perez & Sengchareune — Mantis
+# Mantis
 
-CSC 667 Term Project — Spring 2026
+CSC 667 Term Project — Spring 2026 Original ReadMe
 
 Mantis is a multiplayer card game built with Express, EJS, TypeScript, PostgreSQL, and Server-Sent Events. Players join a lobby, start a match, take server-enforced turns, score or steal cards based on card color matches, and stay synchronized through live game-state updates.
 
-## Deployed Game
+This repository is a public portfolio version of the original project. This application was originally developed by a four person group. This repository uses a separate deployment and database that is maintained by Samantha Chombo-Rodriguez. 
 
-https://term-project-chombo-rodriguez-htun-perez.onrender.com/
+## Live Demo
+
+Deployed URL: https://mantis-card-game.onrender.com 
+
+This application is hosted on Render, it may take a couple of seconds to boot up after a period of inactivity. 
 
 ## Team Members
 
-| Name                      | GitHub        | Email                     |
-| ------------------------- | ------------- | ------------------------- |
-| Khaterina Sengchareune    | @skhaterina   | ksengchareune@sfsu.edu    |
-| Samantha Chombo-Rodriguez | @smunthe      | schomborodriguez@sfsu.edu |
-| Thinzar Htun              | @ThinzarHtun  | thtun@sfsu.edu            |
-| Damian Perez              | @banksybanksy | dperez52@sfsu.edu         |
+| Name                      | GitHub        | 
+| ------------------------- | ------------- | 
+| Khaterina Sengchareune    | @skhaterina   | 
+| Samantha Chombo-Rodriguez | @smunthe      | 
+| Thinzar Htun              | @ThinzarHtun  | 
+| Damian Perez              | @banksybanksy | 
+
+## My Contributions 
+
+My contributions to the original team project included: 
+- Proposed the team project concept and enforced rules for gameplay.
+- Created and maintained PostgreSQL migration for application and game data.
+- Worked on frontend gameplay presentation, including card colors, card rendering, and other UI fixes. 
+- Implemented and debugged the in-game chat functionality including database persistence and live updates. 
+- Debugged frontend and backend integrations issues during development and deployment. 
+- Helped configure the original Render web service and PostgreSQL deployment. 
+
+For current portfolio version, I also: 
+- Created and maintained this public repository 
+- Created a separate Render web service and PostgreSQL database so portfolio deployment is independent of the original team's 
+- Configured production environment variabales, database migrations, and deployment settings for standalone version. 
+
+Other features and components of the application were developed collaboratively by the team `:)`
+
 
 ## Local Development Setup
 
@@ -120,7 +142,6 @@ Expected response: `{"status":"ok","db_time":"2026-..."}`
 
 ## Render Deployment
 
-- Deployed URL: https://term-project-chombo-rodriguez-htun-perez.onrender.com/
 - Keep the Render build command as `npm run build` so builds stay compile-only.
 - Use `npm run start:render` as the Render start command so pending migrations run before the app starts.
 - Production Postgres connections use SSL automatically when `NODE_ENV=production`.
